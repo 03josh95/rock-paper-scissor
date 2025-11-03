@@ -1,0 +1,44 @@
+body{
+    background-color: #2166A7;
+    background-image: url(../rockps.jpg);
+    background-repeat: repeat;
+}
+h1{
+    color: white;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    margin-left: 430px;
+}
+
+.buttons{
+    margin-top: 20%;
+    display: flex;
+    align-items:center;   
+    justify-content: space-evenly;
+}
+.rock{
+    height: 40px;
+    width: 100px; 
+    background-color:none;
+    color: #2166A7;
+    font-size:large;
+    border-radius: 20%;
+}
+.paper{
+    height: 40px;
+    width: 100px; 
+    background-color: white;
+    color: #2166A7;
+    border-radius: 20%;
+    font-size:large;
+}
+.scissor{
+    height: 40px;
+    width: 100px; 
+    background-color: white;
+    color: #2166A7;
+    border-radius: 20%;
+    font-size:large;
+}
+h3{
+    color: white;
+}

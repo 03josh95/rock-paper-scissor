@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://kit.fontawesome.com/ecc6a75e3e.js" crossorigin="anonymous"></script>
+    <title>lets play game</title>
+    <link rel="stylesheet" href="./rps2.css">
+</head>
+<body>
+    <h1>WELCOME TO THE GAMING CLUB!!!!!!!</h1>
+
+    <div class="buttons">
+    <button class=rock onclick="playgame('rock')" >
+        rock
+    <i class="fa-solid fa-hand-back-fist" style="color: #74C0FC;"></i>
+    </button>
+
+    <div class="js-rock js-tie"></div>
+
+    <button class=paper onclick="playgame('paper')">
+        paper
+    <i class="fa-solid fa-hand" style="color: #74C0FC;"></i>
+    </button>
+
+    <div class="js-paper js-tie"></div>
+    
+
+    <button class=scissor onclick="playgame('scissor')">
+        scissor
+    <i class="fa-solid fa-hand-scissors" style="color: #74C0FC;"></i>
+    </button>
+
+    <div class="js-scissor js-tie"></div>
+    
+
+    </div>
+    
+    
+
+    <script>
+
+        function validateInput(){
+            let input=prompt('please enter you name');
+            if(input===null){
+                alert('you cancelled the prompt');
+                return false;
+            }
+            if(input.trim()===''){
+                alert('empty data is not allowed');
+                return validateInput();
+            }
+            alert(`hello, ${input}`);
+        }
+        validateInput();
+
+        function playgame(usermove){
+            let compmove = computermove();
+            let rock=document.querySelector('.js-rock');
+            let paper=document.querySelector('.js-paper');
+            let scissor=document.querySelector('.js-scissor');
+            let tie=document.querySelector('.js-tie');
+
+            rock.innerHTML="";
+            paper.innerHTML="";
+            scissor.innerHTML="";
+            tie.innerHTML="";
+
+            
+            if (usermove===compmove){
+                tie.innerHTML='<h3>tie!!!</h3>';
+                return;
+            }
+            
+            if (usermove ==='rock'){
+                if(compmove==='paper'){
+                    rock.innerHTML='<h3>my move is <i class="fa-solid fa-hand" style="color: #FFFFFF;"></i> you lost the gamee!!!!! so sad try again</h3>';
+                }
+                else{
+                    rock.innerHTML='<h3>my move is <i class="fa-solid fa-hand-scissors" style="color: #FFFFFF;"></i> yoooooo!!!! you won !!!!</h3>';
+                }
+            }
+            else if(usermove==="paper"){
+                if(compmove==='scissor'){
+                    paper.innerHTML='<h3>my move is <i class="fa-solid fa-hand-scissors" style="color: #FFFFFF;"></i> you lost the gamee!!!!! so sad try again</h3>';
+                }
+                else{
+                    paper.innerHTML='<h3> my move is <i class="fa-solid fa-hand-back-fist" style="color: #FFFFFF;"></i> yoooooo!!!! you won !!!!</h3>';
+                }
+            }
+            else{
+                if(compmove==='rock'){
+                    scissor.innerHTML='<h3>my move is <i class="fa-solid fa-hand-back-fist" style="color: #FFFFFF;"></i> you lost the gamee!!!!! so sad try again</h3>';
+                }
+                else{
+                    scissor.innerHTML='<h3> my move is <i class="fa-solid fa-hand" style="color: #FFFFFF;"></i> yoooooo!!!! you won !!!!</h3>';
+                }
+            }
+        }
+        function computermove(){
+            let a=Math.random();
+            let compmove='';
+            if(a>0 && a<=1/3){
+                compmove='rock';
+            }
+            else if(a>1/3 && a<=2/3){
+                compmove='paper';
+            }
+            else{
+                compmove='scissor'
+            }
+            return compmove;
+        }
+    </script>
+
+</body>
+</html>
